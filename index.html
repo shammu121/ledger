@@ -242,6 +242,60 @@
   .pri-grid button.on{border-color:var(--text);background:var(--card2);color:var(--text);font-weight:600}
   .pri-grid .dot{width:14px;height:14px}
   .toast button{margin-left:12px;color:var(--amber);font-weight:700}
+  /* today segments */
+  .seg3{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:6px 0 14px}
+  .seg3 button{flex:1;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mute)}
+  .seg3 button.on{background:var(--card2);color:var(--text)}
+  .seg3 button .b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;margin-left:5px;line-height:18px}
+  /* content */
+  .wk{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .wk .arrow{width:36px;height:34px;display:grid;place-items:center;color:var(--mute);font-size:20px}
+  .wk .m{font-weight:600;font-size:14px;text-align:center}.wk .m small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+  .score{background:var(--card);border-radius:var(--r);padding:14px 16px}
+  .score .big2{font-size:26px;font-weight:700;letter-spacing:-.4px}
+  .score .bar2{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin:10px 0 12px}
+  .score .bar2 i{display:block;height:100%;background:var(--green);border-radius:9px}
+  .bchips{display:flex;flex-wrap:wrap;gap:6px}
+  .bchip{font-size:12px;padding:5px 9px;border-radius:999px;background:var(--card2);color:#C9CCD3}
+  .bchip b{color:var(--text)}
+  .dhead{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 6px;font-size:13px;color:var(--mute);font-weight:600}
+  .dhead.today{color:var(--text)}
+  .dhead .tg{font-size:11px;background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px}
+  .post{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:11px 12px;margin-top:6px;width:100%;text-align:left}
+  .post .bi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+  .post .tx{flex:1;min-width:0}.post .tx b{display:block;font-size:15px;font-weight:600}.post .tx span{font-size:12.5px;color:var(--mute)}
+  .post .st{font-size:11.5px;font-weight:700;border-radius:7px;padding:3px 8px;flex:none}
+  .st.missed{color:var(--red);background:rgba(255,77,77,.12)}.st.skip{color:var(--mute);background:var(--card2)}
+  .post.done .tx b{text-decoration:line-through;color:var(--dim)}.post.skip .tx b{color:var(--dim)}
+  .linkbtn{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--text);background:var(--card2);padding:8px 12px;border-radius:999px}
+  .daypick{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .daypick button{padding:11px 0;border-radius:12px;background:var(--card);border:1.5px solid transparent;font-weight:600;font-size:13px;color:#C9CCD3}
+  .daypick button.on{background:var(--text);color:#111}
+  .prow{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+  .prow .tx{flex:1}.prow .tx b{display:block;font-size:15px}.prow .tx span{font-size:12px;color:var(--mute)}
+  .prow.off{opacity:.45}
+  .actgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+  .actgrid button{padding:14px 6px;border-radius:14px;background:var(--card);font-weight:600;font-size:14px}
+  .actgrid button.on{background:var(--text);color:#111}
+  /* journal */
+  .jhead{display:flex;align-items:center;gap:6px}
+  .jhead .arrow{width:36px;height:36px;display:grid;place-items:center;color:var(--mute);font-size:20px;flex:none}
+  .jhead .d{flex:1;text-align:center}.jhead .d b{display:block;font-size:17px}.jhead .d span{font-size:12px;color:var(--mute)}
+  .strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 6px}
+  .strip button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;background:var(--card);font-size:11px;color:var(--mute)}
+  .strip button b{font-size:15px;color:var(--text)}
+  .strip button.on{background:var(--text);color:#111}.strip button.on b{color:#111}
+  .strip i{width:5px;height:5px;border-radius:50%;background:transparent}.strip i.y{background:var(--green)}
+  .jpage{background:var(--card);border-radius:var(--r);padding:8px 10px 10px;margin-top:10px;min-height:220px}
+  .jp{display:flex;gap:10px;align-items:flex-start;padding:4px 2px}
+  .jp .bul{color:var(--mute);font-size:18px;line-height:28px;flex:none;width:12px;text-align:center}
+  .jp textarea{flex:1;background:none;border:0;outline:0;resize:none;font:inherit;font-size:16px;line-height:1.55;color:var(--text);padding:3px 0;overflow:hidden;min-height:28px}
+  .jp textarea::placeholder{color:var(--dim)}
+  .jfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-top:10px;padding:0 4px}
+  .addpt{color:var(--mute);font-size:14px;padding:8px 4px}
+  .jres{padding:10px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left;font-size:14.5px;line-height:1.45}
+  .jres span{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+  .jres mark{background:rgba(251,191,36,.25);color:var(--text);border-radius:3px}
   .tag{font-size:10.5px;color:var(--mute);background:var(--card2);border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:600}
 </style>
 </head>
@@ -297,9 +351,15 @@
 
   <!-- TASKS -->
   <section class="screen" id="s-tasks">
-    <div class="top"><div class="title" style="margin:4px 0">Tasks</div><span id="tCount" class="note-s"></span></div>
-    <div class="chips" id="tChips" style="margin-top:8px"></div>
-    <div id="tBody"></div>
+    <div class="title" style="margin:4px 0 6px">Today</div>
+    <div class="seg3" id="todaySeg"></div>
+    <div id="segTasks">
+      <div class="top" style="margin:0"><span></span><span id="tCount" class="note-s"></span></div>
+      <div class="chips" id="tChips" style="margin-top:2px"></div>
+      <div id="tBody"></div>
+    </div>
+    <div id="segContent" hidden></div>
+    <div id="segJournal" hidden></div>
   </section>
 
   <!-- INSIGHTS -->
@@ -322,9 +382,9 @@
     <button class="tab" data-tab="insights" onclick="tab('insights')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Insights</button>
     <button class="tab" data-tab="tasks" onclick="tab('tasks')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tasks</button>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Today</button>
   </div>
-  <button class="fab" onclick="S.tab==='tasks'?openTask():openAdd()" aria-label="Add">
+  <button class="fab" onclick="fabTap()" aria-label="Add">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div></nav>
 
@@ -376,6 +436,69 @@
   <input id="tNote" class="note-in" placeholder="Details, phone number, link…" autocomplete="off">
   <button class="save" id="tSave" onclick="saveTask()" disabled>Save task</button>
   <button class="del" id="tDel" onclick="deleteTask()" hidden>Delete task</button>
+</div>
+
+<!-- POST ACTION SHEET -->
+<div class="sheet" id="postSheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Close</button><h2 id="psTitle">Post</h2><span style="width:50px"></span></div>
+  <div class="note-s" id="psSub" style="text-align:center"></div>
+  <div class="actgrid" id="psActs"></div>
+  <div class="lbl2">Note <span style="font-weight:500">(caption idea, link…)</span></div>
+  <input id="psNote" class="note-in" placeholder="Optional" autocomplete="off">
+  <button class="save" onclick="savePostNote()">Save note</button>
+  <button class="del" onclick="closeSheets();openPlanEdit(S.psPlan)" style="color:var(--mute)">Edit this weekly post</button>
+</div>
+
+<!-- PLAN LIST SHEET -->
+<div class="sheet" id="planListSheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Close</button><h2>Weekly content plan</h2><button onclick="openPlanEdit()" style="color:var(--text);font-weight:700">+ Add</button></div>
+  <div id="planList"></div>
+  <div class="lbl2" style="margin-top:22px">Brands</div>
+  <div id="brandList"></div>
+  <button class="add-cat" onclick="addBrandRow()">+ Add brand</button>
+  <button class="save" onclick="saveBrands()">Save brands</button>
+</div>
+
+<!-- PLAN EDIT SHEET -->
+<div class="sheet" id="planSheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Cancel</button><h2 id="peTitle">New weekly post</h2><span style="width:50px"></span></div>
+  <div class="lbl2">Brand</div>
+  <div class="chips" id="peBrands" style="flex-wrap:wrap;margin:0;padding:0"></div>
+  <div class="lbl2">Post type</div>
+  <input id="peType" class="note-in" placeholder="e.g. Reel, Post, Story" autocomplete="off">
+  <div class="sugg" id="peTypeSugg"></div>
+  <div class="lbl2">Days every week</div>
+  <div class="daypick" id="peDays"></div>
+  <div class="sugg"><button onclick="peQuick('all')">Every day</button><button onclick="peQuick('wk')">Weekdays</button><button onclick="peQuick('none')">Clear</button></div>
+  <div class="lbl2">Note <span style="font-weight:500">(optional)</span></div>
+  <input id="peNote" class="note-in" placeholder="Theme, hashtags, reminder…" autocomplete="off">
+  <div class="lbl2" id="peActiveRow" hidden><label style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text)"><input type="checkbox" id="peActive" style="width:20px;height:20px"> Active (untick to pause)</label></div>
+  <button class="save" id="peSave" onclick="savePlanItem()">Save</button>
+  <button class="del" id="peDel" onclick="deletePlanItem()" hidden>Delete weekly post</button>
+</div>
+
+<!-- JOURNAL SEARCH SHEET -->
+<div class="sheet" id="jSearchSheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Close</button><h2>Search journal</h2><span style="width:50px"></span></div>
+  <div class="search" style="margin-top:8px"><span style="color:var(--dim)">⌕</span><input id="jq" placeholder="Search all your points" oninput="jSearchSoon()" autocomplete="off"></div>
+  <div id="jResults" class="note-s"></div>
+</div>
+
+<!-- JOURNAL MENU SHEET -->
+<div class="sheet" id="jMenuSheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Close</button><h2>Journal</h2><span style="width:50px"></span></div>
+  <div class="lbl2">Go to date</div>
+  <input type="date" class="field" id="jGoDate" onchange="if(this.value){closeSheets();jOpen(this.value)}">
+  <div class="lbl2" style="margin-top:22px">Clean up (manual)</div>
+  <div class="note-s">Deletes every journal page before the date you pick. Pages can't be recovered after this.</div>
+  <input type="date" class="field" id="jDelDate" style="margin-top:8px">
+  <button class="del" id="jDelBtn" onclick="jDeleteBefore()">Delete pages before this date</button>
+  <div class="note-s" id="jStats" style="margin-top:14px"></div>
 </div>
 
 <!-- SETTINGS SHEET -->
@@ -441,7 +564,11 @@ const S = {
   iList: '', iPeriod: 'month',
   edit: null, fList: '', catPicked: false, fCat: '', guess: '',
   tFilter: 'all', tEdit: null, tPri: 'Medium', showDone: true,
+  seg: ['tasks', 'content', 'journal'].includes(store('left.seg')) ? store('left.seg') : 'tasks',
+  week: '', psDate: '', psPlan: '', peId: '', peBrand: '', peDays: [],
+  jDate: '', jDirty: false, jDays: null,
 };
+D.brands = D.brands || []; D.plan = D.plan || []; D.postLog = D.postLog || [];
 S.hList = S.iList = S.list;
 
 /* ───────── server calls ───────── */
@@ -455,7 +582,7 @@ async function call(fn, ...args) {
   setTimeout(saveCache, 50);
   return j;
 }
-function saveCache() { if (!DEMO) store('left.cache', JSON.stringify({ entries: D.entries, lists: D.lists, categories: D.categories, tasks: D.tasks })); }
+function saveCache() { if (!DEMO) store('left.cache', JSON.stringify({ entries: D.entries, lists: D.lists, categories: D.categories, tasks: D.tasks, brands: D.brands, plan: D.plan, postLog: D.postLog })); }
 let syncing = false;
 async function refresh(showBadge) {
   if (DEMO || !KEY || syncing) return;
@@ -468,6 +595,7 @@ async function refresh(showBadge) {
     const j = await r.json();
     if (!j.ok) { if (j.error === 'Wrong key') lockApp('Wrong key'); return; }
     D.entries = j.entries; D.lists = j.lists; D.categories = j.categories; D.tasks = j.tasks || []; D._empty = false;
+    D.brands = j.brands || []; D.plan = j.plan || []; D.postLog = j.postLog || [];
     D.today = ds(new Date());
     if (!D.lists.some(l => l.name === S.list)) S.list = S.hList = S.iList = D.lists[0].name;
     saveCache(); if (!document.querySelector('.sheet.on')) render();
@@ -534,14 +662,14 @@ const byNewest = (a, b) => b.date.localeCompare(a.date) || (b.created || 0) - (a
 
 /* ───────── navigation ───────── */
 function tab(t) {
-  if (t !== S.tab) { S.hList = S.list; S.iList = S.list; }
+  if (t !== S.tab) { S.hList = S.list; S.iList = S.list; if (S.tab === 'tasks') jFlush(); }
   S.tab = t;
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + t));
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   window.scrollTo(0, 0);
   render();
 }
-function render() { if (S.tab === 'home') renderHome(); else if (S.tab === 'history') renderHistory(); else if (S.tab === 'tasks') renderTasks(); else renderInsights(); }
+function render() { if (S.tab === 'home') renderHome(); else if (S.tab === 'history') renderHistory(); else if (S.tab === 'tasks') renderToday(); else renderInsights(); }
 function shiftMonth(n) { S.month = addMonths(S.month, n); renderHome(); }
 function goMonth() { S.month = today().slice(0,7); renderHome(); }
 function setList(name) { S.list = S.hList = S.iList = name; store('left.list', name); closeSheets(); render(); }
@@ -629,10 +757,18 @@ function renderHome() {
     : `<div class="empty-state"><span class="big-e">🌱</span>No expenses in ${esc(L.name)} ${proj ? 'yet' : isNow ? 'yet this month' : 'in ' + MONTHS[m-1]}.<br>Tap <b>+</b> or use your Shortcut to add one.</div>`);
 }
 function taskLine() {
+  return postLine() + taskLine0();
+}
+function postLine() {
+  const due = dueOn(today()); if (!due.length) return '';
+  const left = due.filter(x => !x.status).length;
+  return `<button class="task-line" onclick="S.seg='content';tab('tasks')">📣 <span>${left ? `<b>${left} post${left > 1 ? 's' : ''}</b> to publish today` : 'All posts done today ✓'} · ${due.map(x => brandOf(x.plan.brand).emoji).join(' ')}</span><span class="go">›</span></button>`;
+}
+function taskLine0() {
   const open = D.tasks.filter(t => !t.done); if (!open.length) return '';
   const od = open.filter(t => t.due && t.due < today()).length, td = open.filter(t => t.due === today()).length, hi = open.filter(t => t.priority === 'High').length;
   const parts = [od && `<b style="color:var(--red)">${od} overdue</b>`, td && `<b style="color:var(--amber)">${td} due today</b>`, hi && `${hi} high`].filter(Boolean);
-  return `<button class="task-line" onclick="tab('tasks')">☑️ <span>${open.length} open task${open.length > 1 ? 's' : ''}${parts.length ? ' · ' + parts.join(' · ') : ''}</span><span class="go">›</span></button>`;
+  return `<button class="task-line" onclick="S.seg='tasks';tab('tasks')">☑️ <span>${open.length} open task${open.length > 1 ? 's' : ''}${parts.length ? ' · ' + parts.join(' · ') : ''}</span><span class="go">›</span></button>`;
 }
 
 function rowHtml(e, showList) {
@@ -1274,6 +1410,323 @@ function bindSwipes() {
   });
 }
 
+/* ───────── TODAY: segments + FAB ───────── */
+function setSeg(k) { if (S.seg === 'journal' && k !== 'journal') jFlush(); S.seg = k; store('left.seg', k); renderToday(); window.scrollTo(0, 0); }
+function renderToday() {
+  const tLeft = D.tasks.filter(t => !t.done && t.due && t.due <= today()).length;
+  const pLeft = dueOn(today()).filter(x => !x.status).length;
+  const segs = [['tasks', 'Tasks', tLeft], ['content', 'Content', pLeft], ['journal', 'Journal', 0]];
+  document.getElementById('todaySeg').innerHTML = segs.map(([k, l, n]) =>
+    `<button class="${S.seg === k ? 'on' : ''}" onclick="setSeg('${k}')">${l}${n ? `<span class="b">${n}</span>` : ''}</button>`).join('');
+  document.getElementById('segTasks').hidden = S.seg !== 'tasks';
+  document.getElementById('segContent').hidden = S.seg !== 'content';
+  document.getElementById('segJournal').hidden = S.seg !== 'journal';
+  if (S.seg === 'tasks') renderTasks();
+  else if (S.seg === 'content') renderContent();
+  else renderJournal();
+}
+function fabTap() {
+  if (S.tab !== 'tasks') return openAdd();
+  if (S.seg === 'content') return openPlanEdit();
+  if (S.seg === 'journal') return jAddPoint();
+  openTask();
+}
+
+/* ───────── CONTENT SCHEDULE ───────── */
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const wdOf = s => WD[(toD(s).getDay() + 6) % 7];
+const mondayOf = s => addDays(s, -((toD(s).getDay() + 6) % 7));
+const brandOf = n => D.brands.find(b => b.name === n) || { name: n, emoji: '📌', color: '#E3E3E8' };
+const logOf = (date, id) => D.postLog.find(l => l.date === date && l.planId === id);
+function dueOn(date) {
+  const wd = wdOf(date);
+  return D.plan.filter(p => p.active && p.days.includes(wd) && (!p.created || date >= ds(new Date(p.created))))
+    .map(p => { const l = logOf(date, p.id); return { date, plan: p, status: l ? l.status : '', note: l ? l.note : '' }; })
+    .sort((a, b) => a.plan.brand.localeCompare(b.plan.brand));
+}
+function renderContent() {
+  if (!S.week) S.week = mondayOf(today());
+  const el = document.getElementById('segContent');
+  const mon = S.week, sun = addDays(mon, 6), isThis = mon === mondayOf(today());
+  const fmt = s => { const d = toD(s); return d.getDate() + ' ' + MON[d.getMonth()]; };
+  if (!D.plan.length) {
+    el.innerHTML = `<div class="empty-state"><span class="big-e">📣</span>No weekly content plan yet.<br>Add what each brand posts and on which days.<br><br>
+      <button class="linkbtn" onclick="openPlanEdit()">+ Add first weekly post</button></div>`;
+    return;
+  }
+  let days = []; for (let i = 0; i < 7; i++) days.push(addDays(mon, i));
+  const all = days.flatMap(dueOn);
+  const counted = all.filter(x => x.date <= today());
+  const done = all.filter(x => x.status === 'done').length;
+  const per = {};
+  all.forEach(x => { const b = x.plan.brand; per[b] = per[b] || [0, 0]; per[b][1]++; if (x.status === 'done') per[b][0]++; });
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  const missed = all.filter(x => !x.status && x.date < today()).length;
+  let html = `<div class="wk"><button class="arrow" onclick="S.week=addDays(S.week,-7);renderContent()">‹</button>
+      <div class="m">${isThis ? 'This week' : fmt(mon) + ' – ' + fmt(sun)}<small>${fmt(mon)} – ${fmt(sun)}</small></div>
+      <button class="arrow" onclick="S.week=addDays(S.week,7);renderContent()">›</button></div>
+    <div class="score"><div style="display:flex;justify-content:space-between;align-items:baseline">
+      <div><span class="big2 num">${done}/${all.length}</span> <span class="note-s">posted</span></div>
+      <div class="note-s">${missed ? `<b style="color:var(--red)">${missed} missed</b>` : counted.length ? 'On track ✓' : ''}</div></div>
+      <div class="bar2"><i style="width:${pct}%"></i></div>
+      <div class="bchips">${Object.keys(per).map(b => `<span class="bchip">${brandOf(b).emoji} ${esc(b)} <b>${per[b][0]}/${per[b][1]}</b></span>`).join('')}</div></div>`;
+  const order = isThis ? [today(), ...days.filter(d => d !== today())] : days;
+  order.forEach(d => {
+    const items = dueOn(d); if (!items.length) return;
+    const isT = d === today();
+    html += `<div class="dhead ${isT ? 'today' : ''}"><span>${WEEK[toD(d).getDay()]}, ${fmt(d)}${isT ? '<span class="tg">Today</span>' : ''}</span>
+      <span>${items.filter(x => x.status === 'done').length}/${items.length}</span></div>`;
+    html += items.map(postRow).join('');
+  });
+  html += `<div style="text-align:center;margin-top:22px"><button class="linkbtn" onclick="openPlanList()">⚙︎ Manage weekly plan & brands</button></div>`;
+  el.innerHTML = html;
+}
+function postRow(x) {
+  const b = brandOf(x.plan.brand), past = x.date < today();
+  const st = x.status === 'done' ? '' : x.status === 'skip' ? '<span class="st skip">Skipped</span>' : past ? '<span class="st missed">Missed</span>' : '';
+  return `<div class="post ${x.status}">
+    <button class="chk ${x.status === 'done' ? 'on' : ''}" onclick="togglePost('${x.date}','${x.plan.id}')" aria-label="Posted">${x.status === 'done' ? '✓' : ''}</button>
+    <button class="tx" style="text-align:left" onclick="openPost('${x.date}','${x.plan.id}')"><b>${esc(x.plan.brand)}</b><span>${esc(x.plan.type || 'Post')}${x.note ? ' · ' + esc(x.note) : ''}</span></button>
+    ${st}<span class="bi" style="background:${b.color}">${b.emoji}</span></div>`;
+}
+async function setPost(date, planId, status, note) {
+  const prev = D.postLog.slice();
+  D.postLog = D.postLog.filter(l => !(l.date === date && l.planId === planId));
+  if (status) D.postLog.push({ date, planId, status, note: note || '' });
+  render();
+  try { const r = await call('apiSetPostStatus', date, planId, status, note || ''); if (!r || !r.ok) throw 0; }
+  catch (e) { D.postLog = prev; render(); toast('⚠️ Not saved — check internet'); }
+}
+function togglePost(date, planId) {
+  const l = logOf(date, planId);
+  if (l && l.status === 'done') return setPost(date, planId, '', l.note);
+  if (navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+  setPost(date, planId, 'done', l ? l.note : '');
+  const p = D.plan.find(x => x.id === planId);
+  toast('Posted: ' + (p ? p.brand + ' ' + (p.type || '') : ''), 'Undo', () => setPost(date, planId, l ? l.status : '', l ? l.note : ''));
+}
+function openPost(date, planId) {
+  const p = D.plan.find(x => x.id === planId); if (!p) return;
+  const l = logOf(date, planId);
+  S.psDate = date; S.psPlan = planId;
+  document.getElementById('psTitle').textContent = brandOf(p.brand).emoji + ' ' + p.brand;
+  document.getElementById('psSub').textContent = (p.type || 'Post') + ' · ' + dayLabel(date).split(' · ')[0] + (p.note ? ' · ' + p.note : '');
+  const cur = l ? l.status : '';
+  document.getElementById('psActs').innerHTML = [['done', '✓ Posted'], ['skip', 'Skip'], ['', 'Pending']].map(([k, t]) =>
+    `<button class="${cur === k ? 'on' : ''}" onclick="setPost(S.psDate,S.psPlan,'${k}',document.getElementById('psNote').value);closeSheets()">${t}</button>`).join('');
+  document.getElementById('psNote').value = l ? l.note : '';
+  show('postSheet');
+}
+function savePostNote() {
+  const l = logOf(S.psDate, S.psPlan), note = document.getElementById('psNote').value.trim();
+  setPost(S.psDate, S.psPlan, l ? l.status : 'skip', note).then(() => {});
+  if (!l) toast('Note saved (marked skipped — tap ✓ when posted)');
+  closeSheets();
+}
+// plan list + brands
+let brandEdit = [];
+function openPlanList() {
+  const byB = {};
+  D.plan.forEach(p => (byB[p.brand] = byB[p.brand] || []).push(p));
+  document.getElementById('planList').innerHTML = !D.plan.length ? '<div class="note-s" style="padding:10px 2px">Nothing planned yet. Tap + Add.</div>' :
+    Object.keys(byB).sort().map(b => byB[b].map(p => `<button class="prow ${p.active ? '' : 'off'}" onclick="closeSheets();openPlanEdit('${p.id}')">
+      <span class="bi" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:${brandOf(b).color}">${brandOf(b).emoji}</span>
+      <span class="tx"><b>${esc(b)} · ${esc(p.type || 'Post')}</b><span>${p.days.length === 7 ? 'Every day' : p.days.join(', ')}${p.active ? '' : ' · paused'}</span></span><span style="color:var(--dim)">›</span></button>`).join('')).join('');
+  brandEdit = D.brands.map(b => ({ ...b }));
+  drawBrands();
+  setTimeout(() => show('planListSheet'), 30);
+}
+function drawBrands() {
+  document.getElementById('brandList').innerHTML = brandEdit.map((b, i) =>
+    `<div class="lrow"><input class="em" value="${esc(b.emoji)}" oninput="brandEdit[${i}].emoji=this.value"><input value="${esc(b.name)}" placeholder="Brand name" oninput="brandEdit[${i}].name=this.value">
+     <button class="x" onclick="brandEdit.splice(${i},1);drawBrands()">×</button></div>`).join('');
+}
+function addBrandRow() { brandEdit.push({ name: '', emoji: '📌', color: PALETTE[brandEdit.length % PALETTE.length] }); drawBrands(); }
+async function saveBrands() {
+  const clean = brandEdit.filter(b => b.name.trim());
+  try { const r = await call('apiSaveBrands', clean); if (!r || !r.ok) throw new Error(r && r.error); D.brands = r.brands; closeSheets(); render(); toast('Brands saved'); }
+  catch (e) { toast('⚠️ ' + (e && e.message || 'Not saved')); }
+}
+// plan editor
+const TYPES = ['Reel', 'Post', 'Story', 'Carousel', 'YouTube Short'];
+function openPlanEdit(id) {
+  closeSheets();
+  const p = id ? D.plan.find(x => x.id === id) : null;
+  S.peId = p ? p.id : ''; S.peBrand = p ? p.brand : (D.brands[0] || {}).name || ''; S.peDays = p ? p.days.slice() : [];
+  document.getElementById('peTitle').textContent = p ? 'Edit weekly post' : 'New weekly post';
+  document.getElementById('peType').value = p ? p.type : '';
+  document.getElementById('peNote').value = p ? p.note : '';
+  document.getElementById('peActive').checked = p ? p.active : true;
+  document.getElementById('peActiveRow').hidden = !p;
+  document.getElementById('peDel').hidden = !p;
+  document.getElementById('peTypeSugg').innerHTML = TYPES.map(t => `<button onclick="document.getElementById('peType').value='${t}'">${t}</button>`).join('');
+  drawPe();
+  setTimeout(() => show('planSheet'), 30);
+}
+function drawPe() {
+  document.getElementById('peBrands').innerHTML = D.brands.map(b =>
+    `<button class="chip ${S.peBrand === b.name ? 'on' : ''}" style="margin:0 6px 6px 0" onclick="S.peBrand='${jsq(b.name)}';drawPe()">${b.emoji} ${esc(b.name)}</button>`).join('');
+  document.getElementById('peDays').innerHTML = WD.map(d => `<button class="${S.peDays.includes(d) ? 'on' : ''}" onclick="peToggle('${d}')">${d.slice(0, 2)}</button>`).join('');
+}
+function peToggle(d) { S.peDays = S.peDays.includes(d) ? S.peDays.filter(x => x !== d) : S.peDays.concat(d); drawPe(); }
+function peQuick(k) { S.peDays = k === 'all' ? WD.slice() : k === 'wk' ? WD.slice(0, 5) : []; drawPe(); }
+async function savePlanItem() {
+  const item = { id: S.peId, brand: S.peBrand, type: document.getElementById('peType').value.trim() || 'Post', days: S.peDays,
+    note: document.getElementById('peNote').value.trim(), active: S.peId ? document.getElementById('peActive').checked : true };
+  if (!item.brand) return toast('Pick a brand');
+  if (!item.days.length) return toast('Pick at least one day');
+  const btn = document.getElementById('peSave'); btn.disabled = true; btn.textContent = 'Saving…';
+  try { const r = await call('apiSavePlan', item); if (!r || !r.ok) throw new Error(r && r.error); D.plan = r.plan; saveCache(); closeSheets(); render(); toast('Weekly plan saved'); }
+  catch (e) { toast('⚠️ ' + (e && e.message || 'Not saved')); }
+  btn.disabled = false; btn.textContent = 'Save';
+}
+async function deletePlanItem() {
+  const btn = document.getElementById('peDel');
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to delete'; setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete weekly post'; }, 2500); return; }
+  delete btn.dataset.armed; btn.textContent = 'Delete weekly post';
+  try { const r = await call('apiDeletePlan', S.peId); if (!r || !r.ok) throw 0; D.plan = r.plan; closeSheets(); render(); toast('Deleted'); }
+  catch (e) { toast('⚠️ Not deleted — check internet'); }
+}
+
+/* ───────── JOURNAL ─────────
+ * Only the open day is loaded. Typing autosaves ~1s after you stop.
+ * Unsaved text is kept on this phone until the save succeeds. */
+const jCache = {}; let jTimer = null, jSaving = false, jSearchT = null;
+function jOpen(date) { jFlush(); S.jDate = date; renderJournal(); }
+async function renderJournal() {
+  if (!S.jDate) S.jDate = today();
+  const d = S.jDate, el = document.getElementById('segJournal'), isT = d === today();
+  const dt = toD(d);
+  const mon = mondayOf(d); let strip = '';
+  for (let i = 0; i < 7; i++) { const x = addDays(mon, i), xd = toD(x);
+    strip += `<button class="${x === d ? 'on' : ''}" onclick="jOpen('${x}')">${WD[i].slice(0, 2)}<b>${xd.getDate()}</b><i class="${S.jDays && S.jDays[x] ? 'y' : ''}"></i></button>`; }
+  el.innerHTML = `<div class="jhead"><button class="arrow" onclick="jOpen(addDays(S.jDate,-1))">‹</button>
+      <div class="d"><b>${WEEK[dt.getDay()]}, ${dt.getDate()} ${MONTHS[dt.getMonth()]}</b><span>${isT ? 'Today' : d > today() ? 'Upcoming' : dayLabel(d).split(' · ')[0]} · ${dt.getFullYear()}</span></div>
+      <button class="arrow" onclick="jOpen(addDays(S.jDate,1))">›</button></div>
+    <div class="strip">${strip}</div>
+    <div style="display:flex;gap:8px;justify-content:space-between">
+      ${isT ? '<span></span>' : `<button class="linkbtn" onclick="jOpen(today())">↩ Today</button>`}
+      <span style="display:flex;gap:8px"><button class="linkbtn" onclick="jOpenSearch()">⌕ Search</button><button class="linkbtn" onclick="jOpenMenu()">⋯</button></span></div>
+    <div class="jpage" id="jPage"><div class="note-s" style="padding:14px 6px">Loading…</div></div>
+    <div class="jfoot"><span id="jCount"></span><span id="jStatus"></span></div>`;
+  if (!S.jDays) jLoadDays();
+  if (!jCache[d]) {
+    const draft = jDraft(d);
+    try { const r = await call('apiJournalGet', d); jCache[d] = { points: r.points || [], updated: r.updated || 0 }; }
+    catch (e) { if (!draft) { document.getElementById('jPage').innerHTML = '<div class="note-s" style="padding:14px 6px">⚠️ Couldn\'t load — check internet</div>'; return; } jCache[d] = { points: [] }; }
+    if (draft) { jCache[d].points = draft; S.jDirty = true; jSaveSoon(); }
+  }
+  if (S.jDate !== d || S.seg !== 'journal') return;
+  jDraw();
+}
+function jPoints() { return [...document.querySelectorAll('#jPage textarea')].map(t => t.value); }
+function jDraw(focusIdx, caret) {
+  const pts = (jCache[S.jDate] || { points: [] }).points.slice();
+  if (!pts.length || pts[pts.length - 1].trim()) pts.push('');
+  document.getElementById('jPage').innerHTML = pts.map((p, i) =>
+    `<div class="jp"><span class="bul">•</span><textarea rows="1" data-i="${i}" placeholder="${i === 0 && pts.length === 1 ? 'Write a thought… Enter starts a new point' : 'New point'}" oninput="jInput(this)" onkeydown="jKey(event,this)">${esc(p)}</textarea></div>`).join('')
+    + `<button class="addpt" onclick="jAddPoint()">+ point</button>`;
+  document.querySelectorAll('#jPage textarea').forEach(jGrow);
+  jUpdateCount();
+  if (focusIdx != null) { const t = document.querySelectorAll('#jPage textarea')[focusIdx]; if (t) { t.focus(); const c = caret == null ? t.value.length : caret; t.setSelectionRange(c, c); } }
+}
+function jGrow(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function jUpdateCount() {
+  const pts = (jCache[S.jDate] || { points: [] }).points.filter(p => p.trim());
+  const words = pts.join(' ').split(/\s+/).filter(Boolean).length;
+  const c = document.getElementById('jCount'); if (c) c.textContent = pts.length ? `${pts.length} point${pts.length > 1 ? 's' : ''} · ${words} words` : '';
+}
+function jInput(t) {
+  jGrow(t);
+  jCache[S.jDate].points = jPoints().map(x => x.replace(/\n/g, ' '));
+  jUpdateCount(); jMarkDirty();
+}
+function jKey(e, t) {
+  const i = +t.dataset.i;
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    const pts = jPoints(), pos = t.selectionStart;
+    const before = t.value.slice(0, pos), after = t.value.slice(pos);
+    pts.splice(i, 1, before, after);
+    jCache[S.jDate].points = pts; jMarkDirty(); jDraw(i + 1, 0);
+  } else if (e.key === 'Backspace' && t.selectionStart === 0 && t.selectionEnd === 0 && i > 0) {
+    e.preventDefault();
+    const pts = jPoints(), prevLen = pts[i - 1].length;
+    pts[i - 1] = pts[i - 1] + pts[i]; pts.splice(i, 1);
+    jCache[S.jDate].points = pts; jMarkDirty(); jDraw(i - 1, prevLen);
+  }
+}
+function jAddPoint() {
+  if (S.tab !== 'tasks' || S.seg !== 'journal') return;
+  const pts = (jCache[S.jDate] || { points: [] }).points.filter((p, i, a) => p.trim() || i < a.length - 1);
+  const idx = pts.length && !pts[pts.length - 1].trim() ? pts.length - 1 : pts.length;
+  jDraw(idx);
+}
+function jMarkDirty() { S.jDirty = true; jSetDraft(S.jDate, jCache[S.jDate].points); jStatus('Editing…'); jSaveSoon(); }
+function jSaveSoon() { clearTimeout(jTimer); jTimer = setTimeout(jSave, 1100); }
+function jStatus(t) { const s = document.getElementById('jStatus'); if (s) s.textContent = t; }
+async function jSave() {
+  if (!S.jDirty || jSaving) { if (jSaving) jSaveSoon(); return; }
+  const d = S.jDate, pts = jCache[d].points.map(p => p.trim()).filter(Boolean);
+  jSaving = true; S.jDirty = false; jStatus('Saving…');
+  try {
+    const r = await call('apiJournalSave', d, pts); if (!r || !r.ok) throw 0;
+    if (!S.jDirty) jClearDraft(d);
+    if (S.jDays) { if (pts.length) S.jDays[d] = pts.length; else delete S.jDays[d]; }
+    jStatus('Saved ✓');
+    const dot = [...document.querySelectorAll('.strip button')].find(b => b.classList.contains('on')); if (dot) dot.querySelector('i').className = pts.length ? 'y' : '';
+  } catch (e) { S.jDirty = true; jStatus('⚠️ Offline — saved on phone, will retry'); setTimeout(jSaveSoon, 8000); }
+  jSaving = false;
+}
+function jFlush() { if (S.jDirty) { clearTimeout(jTimer); jSave(); } }
+const jDraftKey = d => 'left.jdraft.' + d;
+function jSetDraft(d, pts) { store(jDraftKey(d), JSON.stringify(pts)); }
+function jDraft(d) { try { const v = store(jDraftKey(d)); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function jClearDraft(d) { store(jDraftKey(d), null); }
+async function jLoadDays() {
+  try { const r = await call('apiJournalDays'); S.jDays = r.days || {}; if (S.seg === 'journal' && S.tab === 'tasks') {
+    document.querySelectorAll('.strip button').forEach((b, i) => { const x = addDays(mondayOf(S.jDate), i); b.querySelector('i').className = S.jDays[x] ? 'y' : ''; }); } }
+  catch (e) {}
+}
+function jOpenSearch() { jFlush(); document.getElementById('jq').value = ''; document.getElementById('jResults').innerHTML = ''; show('jSearchSheet'); setTimeout(() => document.getElementById('jq').focus(), 280); }
+function jSearchSoon() { clearTimeout(jSearchT); jSearchT = setTimeout(jSearch, 450); }
+async function jSearch() {
+  const q = document.getElementById('jq').value.trim(), box = document.getElementById('jResults');
+  if (q.length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div style="padding:12px 2px">Searching…</div>';
+  try {
+    const r = await call('apiJournalSearch', q);
+    if (document.getElementById('jq').value.trim() !== q) return;
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
+    box.innerHTML = !r.results.length ? '<div style="padding:12px 2px">No matches.</div>' :
+      `<div style="padding:8px 2px">${r.total} match${r.total > 1 ? 'es' : ''}${r.total > r.results.length ? ' (showing latest 100)' : ''}</div>` +
+      r.results.map(x => `<button class="jres" onclick="closeSheets();jOpen('${x.date}')"><span>${dayLabel(x.date)}</span>${esc(x.point).replace(re, '<mark>$1</mark>')}</button>`).join('');
+  } catch (e) { box.innerHTML = '<div style="padding:12px 2px">⚠️ Search needs internet</div>'; }
+}
+function jOpenMenu() {
+  jFlush();
+  document.getElementById('jGoDate').value = S.jDate;
+  document.getElementById('jDelDate').value = '';
+  const days = S.jDays ? Object.keys(S.jDays).sort() : [];
+  document.getElementById('jStats').textContent = days.length ? `${days.length} days written · since ${dayLabel(days[0]).split(' · ')[0]}` : '';
+  show('jMenuSheet');
+}
+async function jDeleteBefore() {
+  const d = document.getElementById('jDelDate').value, btn = document.getElementById('jDelBtn');
+  if (!d) return toast('Pick a date first');
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = `Tap again: delete everything before ${dayLabel(d).split(' · ')[0]}`; setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete pages before this date'; }, 3500); return; }
+  delete btn.dataset.armed; btn.textContent = 'Deleting…';
+  try {
+    const r = await call('apiJournalDeleteBefore', d); if (!r || !r.ok) throw 0;
+    Object.keys(jCache).forEach(k => { if (k < d) delete jCache[k]; });
+    if (S.jDays) Object.keys(S.jDays).forEach(k => { if (k < d) delete S.jDays[k]; });
+    closeSheets(); renderJournal(); toast(`${r.deleted} day${r.deleted === 1 ? '' : 's'} deleted`);
+  } catch (e) { toast('⚠️ Not deleted — check internet'); }
+  btn.textContent = 'Delete pages before this date';
+}
+window.addEventListener('pagehide', jFlush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) jFlush(); });
+
 /* ───────── demo mode (preview only) ───────── */
 function demoData() {
   const lists = [{ name: 'Personal', emoji: '🙂', type: 'Monthly', total: 0 }, { name: 'Business', emoji: '💼', type: 'Monthly', total: 0 },
@@ -1318,11 +1771,30 @@ function demoData() {
   ].map(([title, priority, due, note], i) => ({ id: 'k' + i, title, priority, due, note, done: false, created: i, completed: 0 }));
   tasks.push({ id: 'k98', title: 'Reply to supplier quote', priority: 'High', due: dd(-1), note: '', done: true, created: 98, completed: Date.now() - 3e6 });
   tasks.push({ id: 'k99', title: 'Buy printer ink', priority: 'Low', due: '', note: '', done: true, created: 99, completed: Date.now() - 6e6 });
-  return { entries, lists, categories, tasks, currency: '₹', today: ds(t) };
+  const brands = [['Bit Blox','🧱','#FCEFC4'],['Gel Blasters India','🎯','#C4F0F0'],['NexVault','🛒','#C9D5FA'],['Diyoza','✨','#F9C9DA'],['Held','🧸','#D6F5C8']].map(([name, emoji, color]) => ({ name, emoji, color }));
+  const plan = [['p1','Bit Blox','Reel',['Mon','Thu','Sat']],['p2','Gel Blasters India','Reel',['Tue','Fri']],['p3','NexVault','Post',['Wed']],['p4','Diyoza','Story',['Mon','Wed','Fri']],['p5','Held','Carousel',['Sun']]]
+    .map(([id, brand, type, days]) => ({ id, brand, type, days, note: '', active: true, created: 0 }));
+  const postLog = [];
+  const mon = (() => { const x = new Date(t); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; })();
+  for (let i = 0; i < 7; i++) { const x = new Date(mon); x.setDate(x.getDate() + i); const xs = ds(x); if (xs >= td) break;
+    const wd = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]; plan.forEach((p, k) => { if (p.days.includes(wd) && (i + k) % 4) postLog.push({ date: xs, planId: p.id, status: (i + k) % 5 ? 'done' : 'skip', note: '' }); }); }
+  window.__demoJournal = { [td]: ['Plan Diwali combo for Bit Blox', 'Call supplier about the new plush samples for Held', 'Idea: behind-the-scenes reel of packing orders'],
+    [dd(-1)]: ['Ad spend felt high this week — check ROAS before scaling', 'Read 20 pages'], [dd(-3)]: ['Office mural colours: pastel lilac + mint'] };
+  return { entries, lists, categories, tasks, brands, plan, postLog, currency: '₹', today: ds(t) };
 }
 function demoServer(fn, args) {
   if (fn === 'apiSaveEntry') { const e = args[0]; return { ok: true, entry: { ...e, id: e.id || 'n' + Date.now(), created: e.created || Date.now() } }; }
   if (fn === 'apiDeleteEntry' || fn === 'apiSetTaskDone' || fn === 'apiDeleteTask' || fn === 'apiClearDone') return { ok: true };
+  const J = window.__demoJournal || (window.__demoJournal = {});
+  if (fn === 'apiSetPostStatus') return { ok: true };
+  if (fn === 'apiSavePlan') { const it = args[0]; if (it.id) Object.assign(D.plan.find(p => p.id === it.id), it); else D.plan.push({ ...it, id: 'n' + Date.now(), created: Date.now() }); return { ok: true, plan: D.plan.map(p => ({ ...p })) }; }
+  if (fn === 'apiDeletePlan') return { ok: true, plan: D.plan.filter(p => p.id !== args[0]) };
+  if (fn === 'apiSaveBrands') return { ok: true, brands: args[0] };
+  if (fn === 'apiJournalGet') return { ok: true, date: args[0], points: (J[args[0]] || []).slice() };
+  if (fn === 'apiJournalSave') { if (args[1].length) J[args[0]] = args[1].slice(); else delete J[args[0]]; return { ok: true }; }
+  if (fn === 'apiJournalDays') { const o = {}; Object.keys(J).forEach(k => o[k] = J[k].length); return { ok: true, days: o }; }
+  if (fn === 'apiJournalSearch') { const q = args[0].toLowerCase(), res = []; Object.keys(J).forEach(d => J[d].forEach(p => { if (p.toLowerCase().includes(q)) res.push({ date: d, point: p }); })); res.sort((a, b) => b.date.localeCompare(a.date)); return { ok: true, results: res, total: res.length }; }
+  if (fn === 'apiJournalDeleteBefore') { let n = 0; Object.keys(J).forEach(k => { if (k < args[0]) { delete J[k]; n++; } }); return { ok: true, deleted: n }; }
   if (fn === 'apiSaveTask') { const t = args[0]; return { ok: true, task: { ...t, id: t.id || 'n' + Date.now(), done: !!t.done, created: t.created || Date.now(), completed: t.completed || 0 } }; }
   if (fn === 'apiSaveSettings') {
     const p = args[0], ren = {};

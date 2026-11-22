@@ -144,6 +144,9 @@ const OPS = {
   saveEntry: apiSaveEntry, deleteEntry: apiDeleteEntry, saveSettings: apiSaveSettings,
   saveTask: apiSaveTask, setTaskDone: apiSetTaskDone, deleteTask: apiDeleteTask, clearDone: apiClearDone,
   getData: apiGetData,
+  savePlan: apiSavePlan, deletePlan: apiDeletePlan, setPostStatus: apiSetPostStatus, saveBrands: apiSaveBrands,
+  journalGet: apiJournalGet, journalSave: apiJournalSave, journalSearch: apiJournalSearch,
+  journalDays: apiJournalDays, journalDeleteBefore: apiJournalDeleteBefore,
 };
 
 function doPost(e) {
@@ -334,6 +337,9 @@ function getData_() {
     lists: readLists_(),
     categories: readCategories_(),
     tasks: readTasks_(),
+    brands: readBrands_(),
+    plan: readPlan_(),
+    postLog: readPostLog_(70),
     currency: CURRENCY,
     today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
   };
@@ -551,4 +557,192 @@ function text_(s) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+
+/* ───────────────────────── CONTENT SCHEDULE ─────────────────────────
+ * Brands:      Name | Emoji | Colour
+ * ContentPlan: ID | Brand | Post type | Days (Mon,Thu…) | Note | Active | Created
+ * PostLog:     Date | PlanID | Status (done/skip) | Note | Updated
+ */
+const SH_BRANDS = 'Brands', SH_PLAN = 'Content Plan', SH_POSTLOG = 'Content Log', SH_JOURNAL = 'Journal';
+const DEFAULT_BRANDS = [
+  ['Bit Blox', '🧱', '#FCEFC4'], ['Gel Blasters India', '🎯', '#C4F0F0'], ['NexVault', '🛒', '#C9D5FA'],
+  ['Diyoza', '✨', '#F9C9DA'], ['Held', '🧸', '#D6F5C8'],
+];
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+// Creates the extra sheets the first time they are needed (no setup() re-run required)
+function ensure_(name, header, rows) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(header);
+    sh.setFrozenRows(1);
+    if (name === SH_POSTLOG || name === SH_JOURNAL) sh.getRange('A:A').setNumberFormat('@');
+    (rows || []).forEach(r => sh.appendRow(r));
+  }
+  return sh;
+}
+function brandsSheet_() { return ensure_(SH_BRANDS, ['Name', 'Emoji', 'Colour'], DEFAULT_BRANDS); }
+function planSheet_() { return ensure_(SH_PLAN, ['ID', 'Brand', 'Post type', 'Days', 'Note', 'Active', 'Created']); }
+function postLogSheet_() { return ensure_(SH_POSTLOG, ['Date', 'PlanID', 'Status', 'Note', 'Updated']); }
+function journalSheet_() { return ensure_(SH_JOURNAL, ['Date', 'Points', 'Updated']); }
+
+function readBrands_() {
+  const sh = brandsSheet_(); const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 3).getValues().filter(r => String(r[0]).trim())
+    .map(r => ({ name: String(r[0]).trim(), emoji: String(r[1] || '📌'), color: String(r[2] || '#E3E3E8') }));
+}
+
+function readPlan_() {
+  const sh = planSheet_(); const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 7).getValues().filter(r => r[0] !== '' && String(r[1]).trim())
+    .map(r => ({
+      id: String(r[0]), brand: String(r[1]), type: String(r[2] || ''),
+      days: String(r[3] || '').split(/[,\s]+/).filter(d => WEEKDAYS.includes(d)),
+      note: String(r[4] || ''), active: !(r[5] === false || r[5] === 'FALSE'),
+      created: r[6] instanceof Date ? r[6].getTime() : 0,
+    }));
+}
+
+// Only the last `days` days of post history travel with the app data
+function readPostLog_(days) {
+  const sh = postLogSheet_(); const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const from = Utilities.formatDate(new Date(Date.now() - days * 864e5), TZ, 'yyyy-MM-dd');
+  return sh.getRange(2, 1, n, 4).getValues()
+    .map(r => ({ date: normDate_(r[0]), planId: String(r[1]), status: String(r[2] || ''), note: String(r[3] || '') }))
+    .filter(r => r.date && r.date >= from && r.status);
+}
+
+function apiSavePlan(key, item) {
+  check_(key);
+  const brand = String(item.brand || '').trim(), type = String(item.type || '').trim();
+  const days = (item.days || []).filter(d => WEEKDAYS.includes(d));
+  if (!brand) return { ok: false, error: 'Pick a brand' };
+  if (!days.length) return { ok: false, error: 'Pick at least one day' };
+  const row = [brand, type, WEEKDAYS.filter(d => days.includes(d)).join(','), String(item.note || ''), item.active !== false];
+  return withLock_(() => {
+    const sh = planSheet_();
+    if (item.id) {
+      const r = findRow_(sh, item.id);
+      if (r > 0) { sh.getRange(r, 2, 1, 5).setValues([row]); return { ok: true, plan: readPlan_() }; }
+    }
+    sh.appendRow([Utilities.getUuid().slice(0, 8)].concat(row, [new Date()]));
+    return { ok: true, plan: readPlan_() };
+  });
+}
+
+function apiDeletePlan(key, id) {
+  check_(key);
+  return withLock_(() => {
+    const sh = planSheet_(); const r = findRow_(sh, id);
+    if (r > 0) sh.deleteRow(r);
+    return { ok: true, plan: readPlan_() };
+  });
+}
+
+// status: 'done' | 'skip' | '' (empty = back to pending)
+function apiSetPostStatus(key, date, planId, status, note) {
+  check_(key);
+  const d = normDate_(date);
+  if (!d || !planId) return { ok: false, error: 'Missing date or post' };
+  return withLock_(() => {
+    const sh = postLogSheet_(); const n = sh.getLastRow() - 1;
+    let row = -1;
+    if (n > 0) {
+      const vals = sh.getRange(2, 1, n, 2).getValues();
+      for (let i = vals.length - 1; i >= 0; i--) if (normDate_(vals[i][0]) === d && String(vals[i][1]) === String(planId)) { row = i + 2; break; }
+    }
+    if (!status) { if (row > 0) sh.deleteRow(row); return { ok: true }; }
+    const vals = [d, String(planId), status, String(note || ''), new Date()];
+    if (row > 0) sh.getRange(row, 1, 1, 5).setValues([vals]); else sh.appendRow(vals);
+    return { ok: true };
+  });
+}
+
+function apiSaveBrands(key, brands) {
+  check_(key);
+  const clean = (brands || []).filter(b => b && String(b.name || '').trim())
+    .map(b => [String(b.name).trim(), String(b.emoji || '📌'), b.color || '#E3E3E8']);
+  if (!clean.length) return { ok: false, error: 'Keep at least one brand' };
+  return withLock_(() => { writeRows_(brandsSheet_(), 3, clean); return { ok: true, brands: readBrands_() }; });
+}
+
+/* ───────────────────────── JOURNAL ─────────────────────────
+ * One row per day: Date | Points (one per line, "• " prefix) | Updated
+ * Loaded one day at a time, so it stays fast however long you keep writing.
+ */
+function pointsToText_(points) {
+  return (points || []).map(p => String(p || '').replace(/[\r\n]+/g, ' ').trim()).filter(Boolean).map(p => '• ' + p).join('\n');
+}
+function textToPoints_(t) {
+  return String(t || '').split('\n').map(l => l.replace(/^\s*•\s?/, '').trim()).filter(Boolean);
+}
+function journalRow_(sh, d) {
+  const n = sh.getLastRow() - 1; if (n < 1) return -1;
+  const vals = sh.getRange(2, 1, n, 1).getValues();
+  for (let i = vals.length - 1; i >= 0; i--) if (normDate_(vals[i][0]) === d) return i + 2;
+  return -1;
+}
+
+function apiJournalGet(key, date) {
+  check_(key);
+  const d = normDate_(date); const sh = journalSheet_(); const r = journalRow_(sh, d);
+  if (r < 0) return { ok: true, date: d, points: [], updated: 0 };
+  const v = sh.getRange(r, 1, 1, 3).getValues()[0];
+  return { ok: true, date: d, points: textToPoints_(v[1]), updated: v[2] instanceof Date ? v[2].getTime() : 0 };
+}
+
+function apiJournalSave(key, date, points) {
+  check_(key);
+  const d = normDate_(date); if (!d) return { ok: false, error: 'Bad date' };
+  const text = pointsToText_(points);
+  return withLock_(() => {
+    const sh = journalSheet_(); const r = journalRow_(sh, d); const now = new Date();
+    if (r > 0) { if (text) sh.getRange(r, 2, 1, 2).setValues([[text, now]]); else sh.deleteRow(r); }
+    else if (text) sh.appendRow([d, text, now]);
+    return { ok: true, date: d, count: textToPoints_(text).length, updated: now.getTime() };
+  });
+}
+
+// Server-side search: only matching points travel back
+function apiJournalSearch(key, query) {
+  check_(key);
+  const q = String(query || '').trim().toLowerCase(); if (q.length < 2) return { ok: true, results: [] };
+  const sh = journalSheet_(); const n = sh.getLastRow() - 1; if (n < 1) return { ok: true, results: [] };
+  const out = [];
+  sh.getRange(2, 1, n, 2).getValues().forEach(r => {
+    const d = normDate_(r[0]);
+    textToPoints_(r[1]).forEach(p => { if (p.toLowerCase().includes(q)) out.push({ date: d, point: p }); });
+  });
+  out.sort((a, b) => b.date.localeCompare(a.date));
+  return { ok: true, results: out.slice(0, 100), total: out.length };
+}
+
+// Which dates have writing (for the calendar dots / streak) — dates and counts only, no text
+function apiJournalDays(key) {
+  check_(key);
+  const sh = journalSheet_(); const n = sh.getLastRow() - 1; if (n < 1) return { ok: true, days: {} };
+  const days = {};
+  sh.getRange(2, 1, n, 2).getValues().forEach(r => { const d = normDate_(r[0]); if (d) days[d] = textToPoints_(r[1]).length; });
+  return { ok: true, days };
+}
+
+// Manual cleanup: delete every journal day before the given date
+function apiJournalDeleteBefore(key, date) {
+  check_(key);
+  const d = normDate_(date); if (!d) return { ok: false, error: 'Bad date' };
+  return withLock_(() => {
+    const sh = journalSheet_(); const n = sh.getLastRow() - 1; if (n < 1) return { ok: true, deleted: 0 };
+    const vals = sh.getRange(2, 1, n, 3).getValues();
+    const keep = vals.filter(r => !(normDate_(r[0]) && normDate_(r[0]) < d));
+    const deleted = vals.length - keep.length;
+    if (deleted) { sh.getRange(2, 1, n, 3).clearContent(); if (keep.length) sh.getRange(2, 1, keep.length, 3).setValues(keep); }
+    return { ok: true, deleted };
+  });
 }
