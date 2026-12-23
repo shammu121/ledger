@@ -146,12 +146,24 @@ const OPS = {
   getData: apiGetData,
   savePlan: apiSavePlan, deletePlan: apiDeletePlan, setPostStatus: apiSetPostStatus, saveBrands: apiSaveBrands,
   journalGet: apiJournalGet, journalSave: apiJournalSave, journalSearch: apiJournalSearch,
+  saveDaily: apiSaveDaily, deleteDaily: apiDeleteDaily, setDailyDone: apiSetDailyDone,
   journalDays: apiJournalDays, journalDeleteBefore: apiJournalDeleteBefore,
 };
+
+/* ── CLAUDE ACCESS: tasks only. Key lives in Project Settings > Script properties > CLAUDE_KEY ── */
+function agent_(b) {
+  const k = PropertiesService.getScriptProperties().getProperty('CLAUDE_KEY') || '';
+  if (k.length < 20 || String(b.agentKey) !== k) return { ok: false, error: 'Wrong key' };
+  if (b.op === 'list') return { ok: true, tasks: readTasks_().filter(t => b.all || !t.done) };
+  if (b.op === 'add') return saveTask_({ title: b.title, priority: b.priority, due: b.due, note: b.note });
+  if (b.op === 'done') return apiSetTaskDone(SECRET, String(b.id || ''), b.done !== false);
+  return { ok: false, error: 'Not allowed' };
+}
 
 function doPost(e) {
   let b = {};
   try { b = JSON.parse(e.postData.contents); } catch (err) { b = (e && e.parameter) || {}; }
+  if (b.agentKey) return json_(agent_(b));
   if (SECRET === 'change-this-key-123') return json_({ ok: false, error: 'Set your own SECRET in Code.gs first' });
   if (b.key !== SECRET) return json_({ ok: false, error: 'Wrong key' });
   try {
@@ -340,6 +352,8 @@ function getData_() {
     brands: readBrands_(),
     plan: readPlan_(),
     postLog: readPostLog_(70),
+    daily: readDaily_(),
+    dailyLog: readDailyLog_(120),
     currency: CURRENCY,
     today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'),
   };
@@ -580,7 +594,7 @@ function ensure_(name, header, rows) {
     sh = ss.insertSheet(name);
     sh.appendRow(header);
     sh.setFrozenRows(1);
-    if (name === SH_POSTLOG || name === SH_JOURNAL) sh.getRange('A:A').setNumberFormat('@');
+    if (name === SH_POSTLOG || name === SH_JOURNAL || name === SH_DAILYLOG) sh.getRange('A:A').setNumberFormat('@');
     (rows || []).forEach(r => sh.appendRow(r));
   }
   return sh;
@@ -671,6 +685,80 @@ function apiSaveBrands(key, brands) {
     .map(b => [String(b.name).trim(), String(b.emoji || '📌'), b.color || '#E3E3E8']);
   if (!clean.length) return { ok: false, error: 'Keep at least one brand' };
   return withLock_(() => { writeRows_(brandsSheet_(), 3, clean); return { ok: true, brands: readBrands_() }; });
+}
+
+/* ───────────────────────── DAILY TASKS ─────────────────────────
+ * Daily:    ID | Task | When | Days | Created
+ * DailyLog: Date | DailyID | Done at   (one row per tick; un-ticking removes it)
+ */
+const SH_DAILY = 'Daily';
+const SH_DAILYLOG = 'DailyLog';
+const DAY_PARTS = ['Morning', 'Afternoon', 'Evening', 'Any time'];
+
+function dailySheet_() { return ensure_(SH_DAILY, ['ID', 'Task', 'When', 'Days', 'Created']); }
+function dailyLogSheet_() { return ensure_(SH_DAILYLOG, ['Date', 'DailyID', 'Done at']); }
+
+function readDaily_() {
+  const sh = dailySheet_(); const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  return sh.getRange(2, 1, n, 5).getValues().filter(r => r[0] !== '' && String(r[1]).trim())
+    .map(r => ({
+      id: String(r[0]), title: String(r[1]),
+      when: DAY_PARTS.includes(String(r[2])) ? String(r[2]) : 'Any time',
+      days: String(r[3] || '').split(/[,\s]+/).filter(d => WEEKDAYS.includes(d)),
+      created: r[4] instanceof Date ? r[4].getTime() : 0,
+    }));
+}
+
+// Only the last `days` days of ticks travel with the app data
+function readDailyLog_(days) {
+  const sh = dailyLogSheet_(); const n = sh.getLastRow() - 1;
+  if (n < 1) return [];
+  const from = Utilities.formatDate(new Date(Date.now() - days * 864e5), TZ, 'yyyy-MM-dd');
+  return sh.getRange(2, 1, n, 2).getValues()
+    .map(r => ({ date: normDate_(r[0]), id: String(r[1]) }))
+    .filter(r => r.date && r.date >= from);
+}
+
+function apiSaveDaily(key, item) {
+  check_(key);
+  const title = String(item.title || '').trim();
+  const days = WEEKDAYS.filter(d => (item.days || []).includes(d));
+  if (!title) return { ok: false, error: 'Enter a daily task' };
+  if (!days.length) return { ok: false, error: 'Pick at least one day' };
+  const row = [title, DAY_PARTS.includes(item.when) ? item.when : 'Any time', days.join(',')];
+  return withLock_(() => {
+    const sh = dailySheet_();
+    const r = item.id ? findRow_(sh, item.id) : -1;
+    if (item.id && r < 0) return { ok: false, error: 'Not found' };
+    if (r > 0) sh.getRange(r, 2, 1, 3).setValues([row]);
+    else sh.appendRow(['d' + Utilities.getUuid().slice(0, 8)].concat(row, [new Date()]));
+    return { ok: true, daily: readDaily_() };
+  });
+}
+
+function apiDeleteDaily(key, id) {
+  check_(key);
+  return withLock_(() => {
+    const sh = dailySheet_(); const r = findRow_(sh, id);
+    if (r > 0) sh.deleteRow(r);
+    return { ok: true, daily: readDaily_() };
+  });
+}
+
+function apiSetDailyDone(key, date, id, done) {
+  check_(key);
+  const d = normDate_(date);
+  if (!d || !id) return { ok: false, error: 'Missing date or task' };
+  return withLock_(() => {
+    const sh = dailyLogSheet_(); const n = sh.getLastRow() - 1;
+    const vals = n > 0 ? sh.getRange(2, 1, n, 2).getValues() : [];
+    let row = -1;
+    for (let i = vals.length - 1; i >= 0; i--) if (normDate_(vals[i][0]) === d && String(vals[i][1]) === String(id)) { row = i + 2; break; }
+    if (done && row < 0) sh.appendRow([d, String(id), new Date()]);
+    if (!done && row > 0) sh.deleteRow(row);
+    return { ok: true };
+  });
 }
 
 /* ───────────────────────── JOURNAL ─────────────────────────

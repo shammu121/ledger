@@ -244,9 +244,27 @@
   .toast button{margin-left:12px;color:var(--amber);font-weight:700}
   /* today segments */
   .seg3{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:6px 0 14px}
-  .seg3 button{flex:1;padding:9px 4px;border-radius:10px;font-size:14px;font-weight:600;color:var(--mute)}
+  .seg3 button{flex:1 1 auto;padding:9px 4px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--mute)}
+  .seg3 button{white-space:nowrap}
   .seg3 button.on{background:var(--card2);color:var(--text)}
   .seg3 button .b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;margin-left:5px;line-height:18px}
+  /* daily */
+  .dstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 0 12px}
+  .dstrip button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:12px;font-size:11px;color:var(--mute)}
+  .dstrip button.on{background:var(--card)}
+  .dstrip button:disabled{opacity:.4}
+  .dring{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p),var(--card2) 0)}
+  .dring b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--text);font-size:12.5px}
+  .dstrip button.on .dring b{background:var(--card)}
+  .dscore{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:var(--r);padding:14px 16px}
+  .dscore svg{width:76px;height:76px;flex:none}
+  .dscore b{display:block;font-size:17px}
+  .drow{display:flex;align-items:center;background:var(--card);border-radius:14px;margin-top:6px}
+  .drow .mk{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:13px 0 13px 12px;text-align:left;font-size:15.5px;font-weight:500;word-break:break-word}
+  .drow .ed{padding:13px 14px;color:var(--mute);font-size:18px;flex:none}
+  .drow .fire{font-size:12.5px;color:var(--amber);font-weight:600;flex:none;padding-left:8px}
+  .drow.done .mk{color:var(--dim);text-decoration:line-through}
+  .drow.done .chk{text-decoration:none}
   /* content */
   .wk{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .wk .arrow{width:36px;height:34px;display:grid;place-items:center;color:var(--mute);font-size:20px}
@@ -353,6 +371,7 @@
   <section class="screen" id="s-tasks">
     <div class="title" style="margin:4px 0 6px">Today</div>
     <div class="seg3" id="todaySeg"></div>
+    <div id="segDaily" hidden></div>
     <div id="segTasks">
       <div class="top" style="margin:0"><span></span><span id="tCount" class="note-s"></span></div>
       <div class="chips" id="tChips" style="margin-top:2px"></div>
@@ -436,6 +455,21 @@
   <input id="tNote" class="note-in" placeholder="Details, phone number, link…" autocomplete="off">
   <button class="save" id="tSave" onclick="saveTask()" disabled>Save task</button>
   <button class="del" id="tDel" onclick="deleteTask()" hidden>Delete task</button>
+</div>
+
+<!-- DAILY TASK SHEET -->
+<div class="sheet" id="dailySheet">
+  <div class="grab"></div>
+  <div class="sheet-top"><button onclick="closeSheets()">Cancel</button><h2 id="dTitle">New daily task</h2><span style="width:50px"></span></div>
+  <input id="dName" class="note-in" style="margin-top:10px;font-size:17px" placeholder="What do you do daily?" autocomplete="off" onkeydown="if(event.key==='Enter')saveDaily()">
+  <div class="sugg" id="dSugg"></div>
+  <div class="lbl2">When</div>
+  <div class="chips" id="dWhen" style="flex-wrap:wrap;margin:0;padding:0"></div>
+  <div class="lbl2">Days</div>
+  <div class="daypick" id="dDays"></div>
+  <div class="sugg"><button onclick="dQuick('all')">Every day</button><button onclick="dQuick('wk')">Weekdays</button><button onclick="dQuick('none')">Clear</button></div>
+  <button class="save" id="dSave" onclick="saveDaily()">Save daily task</button>
+  <button class="del" id="dDel" onclick="deleteDaily()" hidden>Delete daily task</button>
 </div>
 
 <!-- POST ACTION SHEET -->
@@ -564,11 +598,13 @@ const S = {
   iList: '', iPeriod: 'month',
   edit: null, fList: '', catPicked: false, fCat: '', guess: '',
   tFilter: 'all', tEdit: null, tPri: 'Medium', showDone: true,
-  seg: ['tasks', 'content', 'journal'].includes(store('left.seg')) ? store('left.seg') : 'tasks',
+  seg: ['daily', 'tasks', 'content', 'journal'].includes(store('left.seg')) ? store('left.seg') : 'daily',
+  dDate: '', dId: '', dDays: [], dWhen: 'Any time',
   week: '', psDate: '', psPlan: '', peId: '', peBrand: '', peDays: [],
   jDate: '', jDirty: false, jDays: null,
 };
 D.brands = D.brands || []; D.plan = D.plan || []; D.postLog = D.postLog || [];
+D.daily = D.daily || []; D.dailyLog = D.dailyLog || [];
 S.hList = S.iList = S.list;
 
 /* ───────── server calls ───────── */
@@ -582,11 +618,13 @@ async function call(fn, ...args) {
   setTimeout(saveCache, 50);
   return j;
 }
-function saveCache() { if (!DEMO) store('left.cache', JSON.stringify({ entries: D.entries, lists: D.lists, categories: D.categories, tasks: D.tasks, brands: D.brands, plan: D.plan, postLog: D.postLog })); }
+function saveCache() { if (!DEMO) store('left.cache', JSON.stringify({ entries: D.entries, lists: D.lists, categories: D.categories, tasks: D.tasks, brands: D.brands, plan: D.plan, postLog: D.postLog, daily: D.daily, dailyLog: D.dailyLog })); }
 let syncing = false;
+let dPending = 0, dVersion = 0; // a sync that started before a tick must not undo it
 async function refresh(showBadge) {
   if (DEMO || !KEY || syncing) return;
   syncing = true;
+  const dv = dVersion;
   const badge = document.getElementById('sync');
   if (showBadge) badge.hidden = false;
   const rb = document.getElementById('refBtn'); if (rb) rb.style.opacity = '.4';
@@ -596,6 +634,7 @@ async function refresh(showBadge) {
     if (!j.ok) { if (j.error === 'Wrong key') lockApp('Wrong key'); return; }
     D.entries = j.entries; D.lists = j.lists; D.categories = j.categories; D.tasks = j.tasks || []; D._empty = false;
     D.brands = j.brands || []; D.plan = j.plan || []; D.postLog = j.postLog || [];
+    if (!dPending && dv === dVersion) { D.daily = j.daily || []; D.dailyLog = j.dailyLog || []; }
     D.today = ds(new Date());
     if (!D.lists.some(l => l.name === S.list)) S.list = S.hList = S.iList = D.lists[0].name;
     saveCache(); if (!document.querySelector('.sheet.on')) render();
@@ -617,11 +656,17 @@ async function unlock() {
     KEY = k; store('left.key', k); document.getElementById('lock').hidden = true; refresh(true);
   } catch (e) { document.getElementById('lockErr').textContent = 'No internet — try again'; }
 }
-function wake() { if (!document.hidden) { D.today = ds(new Date()); refresh(false); } }
+function wake() {
+  if (document.hidden) return;
+  const was = D.today; D.today = ds(new Date());
+  // new day: show the fresh daily list straight away, even offline
+  if (was !== D.today) { S.dDate = ''; if (!document.querySelector('.sheet.on') && (S.tab === 'home' || (S.tab === 'tasks' && S.seg === 'daily'))) render(); }
+  refresh(false);
+}
 document.addEventListener('visibilitychange', wake);
 window.addEventListener('focus', wake);
 window.addEventListener('pageshow', wake);
-setInterval(() => { if (!document.hidden) refresh(false); }, 30000);
+setInterval(wake, 30000);
 
 /* ───────── helpers ───────── */
 function pad(n) { return String(n).padStart(2,'0'); }
@@ -757,7 +802,12 @@ function renderHome() {
     : `<div class="empty-state"><span class="big-e">🌱</span>No expenses in ${esc(L.name)} ${proj ? 'yet' : isNow ? 'yet this month' : 'in ' + MONTHS[m-1]}.<br>Tap <b>+</b> or use your Shortcut to add one.</div>`);
 }
 function taskLine() {
-  return postLine() + taskLine0();
+  return dailyLine() + postLine() + taskLine0();
+}
+function dailyLine() {
+  const due = dailyOn(today()); if (!due.length) return '';
+  const left = due.filter(t => !dailyDone(today(), t.id)).length;
+  return `<button class="task-line" onclick="S.dDate='';S.seg='daily';tab('tasks')">🔁 <span>${left ? `<b>${left} of ${due.length}</b> daily tasks left` : 'All daily tasks done ✓'}</span><span class="go">›</span></button>`;
 }
 function postLine() {
   const due = dueOn(today()); if (!due.length) return '';
@@ -1415,21 +1465,120 @@ function setSeg(k) { if (S.seg === 'journal' && k !== 'journal') jFlush(); S.seg
 function renderToday() {
   const tLeft = D.tasks.filter(t => !t.done && t.due && t.due <= today()).length;
   const pLeft = dueOn(today()).filter(x => !x.status).length;
-  const segs = [['tasks', 'Tasks', tLeft], ['content', 'Content', pLeft], ['journal', 'Journal', 0]];
+  const dLeft = dailyOn(today()).filter(t => !dailyDone(today(), t.id)).length;
+  const segs = [['daily', 'Daily', dLeft], ['tasks', 'Tasks', tLeft], ['content', 'Content', pLeft], ['journal', 'Journal', 0]];
   document.getElementById('todaySeg').innerHTML = segs.map(([k, l, n]) =>
     `<button class="${S.seg === k ? 'on' : ''}" onclick="setSeg('${k}')">${l}${n ? `<span class="b">${n}</span>` : ''}</button>`).join('');
+  document.getElementById('segDaily').hidden = S.seg !== 'daily';
   document.getElementById('segTasks').hidden = S.seg !== 'tasks';
   document.getElementById('segContent').hidden = S.seg !== 'content';
   document.getElementById('segJournal').hidden = S.seg !== 'journal';
-  if (S.seg === 'tasks') renderTasks();
+  if (S.seg === 'daily') renderDaily();
+  else if (S.seg === 'tasks') renderTasks();
   else if (S.seg === 'content') renderContent();
   else renderJournal();
 }
 function fabTap() {
   if (S.tab !== 'tasks') return openAdd();
+  if (S.seg === 'daily') return openDaily();
   if (S.seg === 'content') return openPlanEdit();
   if (S.seg === 'journal') return jAddPoint();
   openTask();
+}
+
+/* ───────── DAILY TASKS ─────────
+ * The list repeats by itself; ticks are stored per date, so every new day starts unticked.
+ */
+const DAY_PARTS = ['Morning', 'Afternoon', 'Evening', 'Any time'];
+const DAILY_IDEAS = ['Prayer', 'Office', 'Gym', 'Read', 'Walk'];
+const dailyDone = (date, id) => D.dailyLog.some(l => l.date === date && l.id === id);
+const dailyOn = date => D.daily.filter(t => t.days.includes(wdOf(date)) && (!t.created || date >= ds(new Date(t.created))));
+// scheduled days in a row that were ticked; today only counts once it is done
+function dailyStreak(t) {
+  let n = 0, d = today();
+  const start = t.created ? ds(new Date(t.created)) : addDays(d, -120);
+  if (!dailyDone(d, t.id)) d = addDays(d, -1);
+  for (; d >= start; d = addDays(d, -1)) {
+    if (!t.days.includes(wdOf(d))) continue;
+    if (!dailyDone(d, t.id)) break;
+    n++;
+  }
+  return n;
+}
+function renderDaily() {
+  const el = document.getElementById('segDaily');
+  if (!D.daily.length) {
+    el.innerHTML = `<div class="empty-state"><span class="big-e">🔁</span>Add the things you do every day.<br>Tick them off, and they come back fresh tomorrow.<br><br>
+      ${DAILY_IDEAS.slice(0, 3).map(t => `<button class="linkbtn" style="margin:0 3px" onclick="openDaily('','${t}')">+ ${t}</button>`).join('')}</div>`;
+    return;
+  }
+  const date = S.dDate || today(), mon = mondayOf(today()), isT = date === today();
+  const strip = WD.map((w, i) => {
+    const d = addDays(mon, i), due = dailyOn(d), n = due.filter(t => dailyDone(d, t.id)).length;
+    return `<button class="${d === date ? 'on' : ''}" ${d > today() ? 'disabled' : ''} onclick="S.dDate='${d === today() ? '' : d}';renderDaily()" aria-label="${WEEK[(i + 1) % 7]}, ${n} of ${due.length} done">${w}
+      <span class="dring" style="--p:${due.length ? n / due.length * 100 : 0}%"><b>${toD(d).getDate()}</b></span></button>`;
+  }).join('');
+  const due = dailyOn(date), done = due.filter(t => dailyDone(date, t.id)).length, left = due.length - done;
+  const C = 2 * Math.PI * 32;
+  let html = `<div class="dstrip">${strip}</div>
+    <div class="dscore"><svg viewBox="0 0 76 76"><g fill="none" stroke-width="8"><circle cx="38" cy="38" r="32" stroke="var(--card2)"/>
+      ${done ? `<circle cx="38" cy="38" r="32" stroke="var(--green)" stroke-linecap="round" stroke-dasharray="${done / due.length * C} ${C}" transform="rotate(-90 38 38)"/>` : ''}</g>
+      <text x="38" y="44" text-anchor="middle" fill="var(--text)" font-size="17" font-weight="700">${done}/${due.length}</text></svg>
+      <div><b>${!due.length ? 'Nothing planned' : left ? left + ' left' + (isT ? ' today' : '') : 'All done ✓'}</b><span class="note-s">${WEEK[toD(date).getDay()]}, ${toD(date).getDate()} ${MON[toD(date).getMonth()]}</span></div></div>`;
+  DAY_PARTS.forEach(w => {
+    const items = due.filter(t => t.when === w); if (!items.length) return;
+    html += `<div class="tgroup">${w} <span class="cnt">${items.filter(t => dailyDone(date, t.id)).length}/${items.length}</span></div>` + items.map(t => {
+      const on = dailyDone(date, t.id), st = isT ? dailyStreak(t) : 0;
+      return `<div class="drow ${on ? 'done' : ''}"><button class="mk" aria-pressed="${on}" onclick="toggleDaily('${date}','${t.id}')"><span class="chk ${on ? 'on' : ''}">${on ? '✓' : ''}</span><span>${esc(t.title)}</span></button>
+        ${st > 1 ? `<span class="fire" title="Days in a row">🔥 ${st}</span>` : ''}<button class="ed" onclick="openDaily('${t.id}')" aria-label="Edit ${esc(t.title)}">⋯</button></div>`;
+    }).join('');
+  });
+  const off = isT ? D.daily.filter(t => !due.includes(t)) : [];
+  if (off.length) html += `<div class="tgroup">Not today <span class="cnt">${off.length}</span></div>` + off.map(t =>
+    `<div class="drow" style="opacity:.55"><span class="mk">${esc(t.title)}<span class="note-s">${t.days.join(', ')}</span></span><button class="ed" onclick="openDaily('${t.id}')" aria-label="Edit ${esc(t.title)}">⋯</button></div>`).join('');
+  el.innerHTML = html;
+}
+async function toggleDaily(date, id) {
+  const on = !dailyDone(date, id);
+  const apply = v => { D.dailyLog = D.dailyLog.filter(l => !(l.date === date && l.id === id)); if (v) D.dailyLog.push({ date, id }); };
+  if (on && navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+  apply(on); dVersion++; dPending++; render();
+  try { const r = await call('apiSetDailyDone', date, id, on); if (!r || !r.ok) throw 0; }
+  catch (e) { apply(!on); render(); toast('⚠️ Not saved — check internet'); }
+  finally { dPending--; dVersion++; }
+}
+function openDaily(id, title) {
+  const t = id ? D.daily.find(x => x.id === id) : null;
+  S.dId = t ? t.id : ''; S.dDays = t ? t.days.slice() : WD.slice(); S.dWhen = t ? t.when : 'Any time';
+  document.getElementById('dTitle').textContent = t ? 'Edit daily task' : 'New daily task';
+  document.getElementById('dName').value = t ? t.title : title || '';
+  document.getElementById('dDel').hidden = !t;
+  document.getElementById('dSugg').innerHTML = t ? '' : DAILY_IDEAS.map(x => `<button onclick="document.getElementById('dName').value='${x}'">${x}</button>`).join('');
+  drawDaily();
+  show('dailySheet');
+}
+function drawDaily() {
+  document.getElementById('dWhen').innerHTML = DAY_PARTS.map(w => `<button class="chip ${S.dWhen === w ? 'on' : ''}" style="margin:0 6px 6px 0" onclick="S.dWhen='${w}';drawDaily()">${w}</button>`).join('');
+  document.getElementById('dDays').innerHTML = WD.map(d => `<button class="${S.dDays.includes(d) ? 'on' : ''}" aria-label="${d}" onclick="dToggle('${d}')">${d.slice(0, 2)}</button>`).join('');
+}
+function dToggle(d) { S.dDays = S.dDays.includes(d) ? S.dDays.filter(x => x !== d) : S.dDays.concat(d); drawDaily(); }
+function dQuick(k) { S.dDays = k === 'all' ? WD.slice() : k === 'wk' ? WD.slice(0, 5) : []; drawDaily(); }
+async function saveDaily() {
+  const item = { id: S.dId, title: document.getElementById('dName').value.trim(), when: S.dWhen, days: S.dDays };
+  if (!item.title) return toast('Enter a daily task');
+  if (!item.days.length) return toast('Pick at least one day');
+  const btn = document.getElementById('dSave'); if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try { const r = await call('apiSaveDaily', item); if (!r || !r.ok) throw new Error(r && r.error); D.daily = r.daily; dVersion++; saveCache(); closeSheets(); render(); toast('Daily task saved'); }
+  catch (e) { toast('⚠️ ' + (e && e.message || 'Not saved')); }
+  btn.disabled = false; btn.textContent = 'Save daily task';
+}
+async function deleteDaily() {
+  const btn = document.getElementById('dDel');
+  if (!btn.dataset.armed) { btn.dataset.armed = '1'; btn.textContent = 'Tap again to delete'; setTimeout(() => { delete btn.dataset.armed; btn.textContent = 'Delete daily task'; }, 2500); return; }
+  delete btn.dataset.armed; btn.textContent = 'Delete daily task';
+  try { const r = await call('apiDeleteDaily', S.dId); if (!r || !r.ok) throw 0; D.daily = r.daily; dVersion++; saveCache(); closeSheets(); render(); toast('Deleted'); }
+  catch (e) { toast('⚠️ Not deleted — check internet'); }
 }
 
 /* ───────── CONTENT SCHEDULE ───────── */
@@ -1780,13 +1929,20 @@ function demoData() {
     const wd = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]; plan.forEach((p, k) => { if (p.days.includes(wd) && (i + k) % 4) postLog.push({ date: xs, planId: p.id, status: (i + k) % 5 ? 'done' : 'skip', note: '' }); }); }
   window.__demoJournal = { [td]: ['Plan Diwali combo for Bit Blox', 'Call supplier about the new plush samples for Held', 'Idea: behind-the-scenes reel of packing orders'],
     [dd(-1)]: ['Ad spend felt high this week — check ROAS before scaling', 'Read 20 pages'], [dd(-3)]: ['Office mural colours: pastel lilac + mint'] };
-  return { entries, lists, categories, tasks, brands, plan, postLog, currency: '₹', today: ds(t) };
+  const all7 = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const daily = [['Prayer','Morning',all7],['Gym','Morning',all7],['Go to office','Afternoon',all7.slice(0, 6)],['Read 10 pages','Evening',all7]]
+    .map(([title, when, days], i) => ({ id: 'dd' + i, title, when, days, created: 0 }));
+  const dailyLog = [];
+  for (let i = 0; i < 7; i++) daily.forEach((x, k) => { if (i ? (i + k) % 5 : k < 2) dailyLog.push({ date: dd(-i), id: x.id }); });
+  return { entries, lists, categories, tasks, brands, plan, postLog, daily, dailyLog, currency: '₹', today: ds(t) };
 }
 function demoServer(fn, args) {
   if (fn === 'apiSaveEntry') { const e = args[0]; return { ok: true, entry: { ...e, id: e.id || 'n' + Date.now(), created: e.created || Date.now() } }; }
   if (fn === 'apiDeleteEntry' || fn === 'apiSetTaskDone' || fn === 'apiDeleteTask' || fn === 'apiClearDone') return { ok: true };
   const J = window.__demoJournal || (window.__demoJournal = {});
-  if (fn === 'apiSetPostStatus') return { ok: true };
+  if (fn === 'apiSetPostStatus' || fn === 'apiSetDailyDone') return { ok: true };
+  if (fn === 'apiSaveDaily') { const it = args[0]; return { ok: true, daily: it.id ? D.daily.map(t => t.id === it.id ? { ...t, ...it } : t) : D.daily.concat({ ...it, id: 'n' + Date.now(), created: Date.now() }) }; }
+  if (fn === 'apiDeleteDaily') return { ok: true, daily: D.daily.filter(t => t.id !== args[0]) };
   if (fn === 'apiSavePlan') { const it = args[0]; if (it.id) Object.assign(D.plan.find(p => p.id === it.id), it); else D.plan.push({ ...it, id: 'n' + Date.now(), created: Date.now() }); return { ok: true, plan: D.plan.map(p => ({ ...p })) }; }
   if (fn === 'apiDeletePlan') return { ok: true, plan: D.plan.filter(p => p.id !== args[0]) };
   if (fn === 'apiSaveBrands') return { ok: true, brands: args[0] };
